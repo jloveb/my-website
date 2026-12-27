@@ -1,852 +1,275 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>關西琵琶湖極簡旅遊指南</title>
-    <!-- Google Fonts for Muji style (Noto Sans TC) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome CDN for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <style>
-        /* Muji/Minimalist Styling */
-        :root {
-            --color-primary: #8d6d61; /* Muji Brown */
-            --color-bg: #f9f9f5; /* Off-White/Beige */
-            --color-text: #333333;
-            --color-accent: #b0c4de; /* Light Slate/Minimal Blue */
-        }
-        body {
-            font-family: 'Noto Sans TC', sans-serif;
-            background-color: var(--color-bg);
-            color: var(--color-text);
-            padding-bottom: 5rem; /* Space for the fixed bottom navbar */
-        }
-        .muji-card {
-            background-color: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            border: 1px solid #e0e0e0;
-            transition: transform 0.2s;
-        }
-        .muji-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
-        }
-        .muji-nav-item {
-            color: #b0c4de;
-            transition: color 0.3s;
-        }
-        .muji-nav-item.active {
-            color: var(--color-primary);
-        }
-        .timeline-bar {
-            background-color: #e0e0e0;
-            width: 2px;
-            margin-left: 10px;
-        }
-        .timeline-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            border: 3px solid white;
-            background-color: var(--color-primary);
-            flex-shrink: 0;
-            margin-left: 4px;
-            box-shadow: 0 0 0 2px var(--color-primary);
-        }
-        .highlight-time {
-            color: white;
-            background-color: var(--color-primary);
-            padding: 2px 8px;
-            border-radius: 6px;
-            font-weight: 700;
-        }
-        .tag-must-eat {
-            background-color: #ffcccb; /* Light Red */
-        }
-        .tag-must-buy {
-            background-color: #c7e5ff; /* Light Blue */
-        }
-        .tag-important {
-            background-color: #fffacd; /* Light Yellow */
-            font-weight: bold;
-        }
-        .wallet-keypad button {
-            transition: background-color 0.1s;
-        }
-        .wallet-keypad button:active {
-            background-color: #e0e0e0;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11/21－11/24 四天三夜家庭旅遊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif;background:#fff8ec;color:#3d2c29;padding-bottom:92px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#bfe7ff 0%,#eaf8ff 48%,#fff3d6 100%);padding:34px 18px 28px;text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.75)}
+.hero:before{width:190px;height:190px;left:-70px;top:-80px}.hero:after{width:240px;height:240px;right:-100px;top:-110px}
+.hero>*{position:relative;z-index:1}.date{font-size:clamp(34px,8vw,58px);font-weight:900;letter-spacing:.02em}.title{font-size:clamp(30px,7vw,50px);font-weight:900;margin-top:2px}.subtitle{margin:12px auto 0;max-width:680px;line-height:1.7;color:#6b554d;font-weight:500}
+.route{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}.route span{background:rgba(255,255,255,.88);border:2px solid #ffd8a8;border-radius:999px;padding:7px 13px;font-weight:700;box-shadow:0 3px 10px rgba(120,80,30,.08)}
+main{max-width:980px;margin:0 auto;padding:18px 14px 30px}.section{display:none}.section.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.day-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 16px}.day-btn{border:0;border-radius:16px;padding:12px 4px;background:#fff;color:#7a6259;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(100,70,40,.08)}
+.day-btn small{display:block;font-weight:600;margin-top:2px}.day-btn.active{color:#fff}.day-btn[data-day="0"].active{background:#f27d9d}.day-btn[data-day="1"].active{background:#f39a3d}.day-btn[data-day="2"].active{background:#79b66a}.day-btn[data-day="3"].active{background:#9a7bd8}
+.day-head{border-radius:24px;padding:18px;color:#fff;margin-bottom:14px;box-shadow:0 8px 22px rgba(90,60,30,.14)}.day-head h2{margin:0;font-size:clamp(22px,5vw,32px)}.day-head p{margin:6px 0 0;opacity:.95}.c0{background:linear-gradient(135deg,#f58cab,#ef6f96)}.c1{background:linear-gradient(135deg,#f7ad55,#ef8b2c)}.c2{background:linear-gradient(135deg,#8bc47c,#62a854)}.c3{background:linear-gradient(135deg,#ad8fe3,#8668c9)}
+.timeline{display:grid;gap:12px}.item{background:#fff;border:2px solid #ffe2bd;border-radius:20px;padding:15px;display:grid;grid-template-columns:112px 1fr;gap:14px;box-shadow:0 5px 16px rgba(110,75,35,.07)}
+.time{align-self:start;text-align:center;background:#ffe9d2;color:#8a4b16;border-radius:999px;padding:7px 6px;font-weight:900;font-size:14px;white-space:nowrap}.item h3{margin:1px 0 5px;font-size:18px}.item p{margin:0;color:#756159;line-height:1.65;white-space:pre-line}
+.maps{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.map-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#e8f5ff;color:#1769aa;border:1px solid #b9def7;border-radius:999px;padding:7px 11px;font-size:14px;font-weight:800}.map-btn:active{transform:scale(.98)}
+.stay{margin-top:14px;background:#fff0f3;border:2px dashed #f4a9bc;border-radius:20px;padding:16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.stay strong{font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:#fff;border:2px solid #ffe2bd;border-radius:22px;padding:18px;box-shadow:0 5px 16px rgba(110,75,35,.07)}.card h3{margin:0 0 9px;font-size:20px}.card p,.card li{color:#6f5a52;line-height:1.7}.card ul{padding-left:20px;margin:8px 0}.tag{display:inline-block;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;margin-bottom:9px}.pink{background:#ffe1ea;color:#b83a5d}.orange{background:#ffe8cf;color:#a85b10}.green{background:#e2f3dc;color:#437a35}.purple{background:#eadfff;color:#6547a8}.blue{background:#dff1ff;color:#1769aa}
+.panel{background:#fff;border:2px solid #ffe2bd;border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 5px 16px rgba(110,75,35,.07)}.panel h2{margin:0 0 14px}.form{display:grid;grid-template-columns:1fr 130px auto;gap:9px}input,select,textarea{width:100%;border:2px solid #f0dcc7;border-radius:14px;padding:12px;font:inherit;background:#fffdf9;color:#3d2c29}textarea{min-height:120px;resize:vertical}
+.btn{border:0;border-radius:14px;padding:12px 16px;background:#f27d9d;color:#fff;font:inherit;font-weight:900;cursor:pointer}.btn.secondary{background:#8bc47c}.total{font-size:30px;font-weight:900;color:#d94f78}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f3e4d3}.row:last-child{border-bottom:0}.muted{color:#8a756c;font-size:14px}.delete{border:0;background:#ffe1ea;color:#b83a5d;border-radius:10px;padding:7px 10px;font-weight:800;cursor:pointer}
+.check{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f3e4d3}.check:last-child{border-bottom:0}.check input{width:22px;height:22px;accent-color:#f27d9d;flex:0 0 auto}.check.done span{text-decoration:line-through;color:#aa9890}
+.weather{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.weather div{background:#e8f5ff;border-radius:16px;padding:14px;text-align:center}.weather b{display:block;font-size:22px;margin-top:4px}
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(680px,calc(100% - 20px));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border:2px solid #ffe0ba;border-radius:24px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px;box-shadow:0 12px 32px rgba(90,60,30,.18);z-index:20}
+.nav-btn{border:0;background:transparent;border-radius:16px;padding:9px 2px;color:#8a756c;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.nav-btn i{display:block;font-size:20px;margin-bottom:4px}.nav-btn.active{background:#ffe1ea;color:#c74368}
+@media(max-width:620px){.item{grid-template-columns:1fr;gap:9px}.time{justify-self:start}.form{grid-template-columns:1fr}.day-btn{font-size:14px}.hero{padding-top:26px}}
+</style>
 </head>
-<body class="bg-gray-50 min-h-screen">
+<body>
+<header class="hero">
+  <div class="date">11/21－11/24</div>
+  <div class="title">四天三夜 家庭旅遊 <span style="color:#f27d9d">♥</span></div>
+  <p class="subtitle">運動會、親子景點、美食、清境度假、合歡山日出，<br>一起留下美好回憶！</p>
+  <div class="route"><span>台北</span><span>→</span><span>台中</span><span>→</span><span>埔里</span><span>→</span><span>清境</span><span>→</span><span>合歡山</span><span>→</span><span>溫暖的家</span></div>
+</header>
 
-<!-- Main Content Area -->
-<div id="content" class="p-4 pt-6 max-w-xl mx-auto">
-    <!-- Content will be injected here -->
-</div>
+<main>
+  <section id="plan" class="section active">
+    <div class="day-tabs" id="dayTabs"></div>
+    <div id="dayContent"></div>
+  </section>
 
-<!-- Fixed Bottom Navigation -->
-<div class="fixed bottom-0 left-0 right-0 h-20 bg-white border-t border-gray-200 shadow-xl z-50">
-    <nav class="flex justify-around items-center h-full max-w-xl mx-auto">
-        <button onclick="showTab('plan')" class="muji-nav-item flex flex-col items-center p-2 active" data-tab="plan">
-            <i class="fas fa-map-marked-alt text-xl"></i>
-            <span class="text-xs mt-1">行程</span>
-        </button>
-        <button onclick="showTab('guide')" class="muji-nav-item flex flex-col items-center p-2" data-tab="guide">
-            <i class="fas fa-book-open text-xl"></i>
-            <span class="text-xs mt-1">導覽</span>
-        </button>
-        <button onclick="showTab('wallet')" class="muji-nav-item flex flex-col items-center p-2" data-tab="wallet">
-            <i class="fas fa-wallet text-xl"></i>
-            <span class="text-xs mt-1">記帳</span>
-        </button>
-        <button onclick="showTab('lists')" class="muji-nav-item flex flex-col items-center p-2" data-tab="lists">
-            <i class="fas fa-list-check text-xl"></i>
-            <span class="text-xs mt-1">清單</span>
-        </button>
-        <button onclick="showTab('info')" class="muji-nav-item flex flex-col items-center p-2" data-tab="info">
-            <i class="fas fa-circle-info text-xl"></i>
-            <span class="text-xs mt-1">資訊</span>
-        </button>
-    </nav>
-</div>
+  <section id="guide" class="section">
+    <div class="grid" id="guideGrid"></div>
+  </section>
+
+  <section id="wallet" class="section">
+    <div class="panel">
+      <h2>💰 旅行記帳</h2>
+      <p class="muted">資料只存在這台裝置的瀏覽器裡，不會上傳到 GitHub。</p>
+      <div class="total" id="expenseTotal">NT$ 0</div>
+    </div>
+    <div class="panel">
+      <h2>新增支出</h2>
+      <form class="form" id="expenseForm">
+        <input id="expenseName" placeholder="項目，例如：午餐、門票、停車費" required>
+        <input id="expenseAmount" type="number" min="0" step="1" placeholder="金額" required>
+        <button class="btn" type="submit">加入</button>
+      </form>
+    </div>
+    <div class="panel"><h2>支出清單</h2><div id="expenseList"></div></div>
+  </section>
+
+  <section id="checklist" class="section">
+    <div class="panel">
+      <h2>✅ 出發清單</h2>
+      <div id="checkList"></div>
+    </div>
+    <div class="panel">
+      <h2>新增物品</h2>
+      <form class="form" id="checkForm" style="grid-template-columns:1fr auto">
+        <input id="checkInput" placeholder="例如：行動電源、兒童水壺" required>
+        <button class="btn secondary" type="submit">加入</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="info" class="section">
+    <div class="panel">
+      <h2>🏨 住宿資訊</h2>
+      <div id="hotelList"></div>
+    </div>
+    <div class="panel">
+      <h2>🌡️ 天氣狀況提醒</h2>
+      <div class="weather">
+        <div>台北・台中<b>15–22°C</b></div>
+        <div>埔里<b>15–23°C</b></div>
+        <div>清境<b>10–20°C</b></div>
+      </div>
+      <p>清境地區海拔約 1,750 至 2,000 公尺以上，紫外線強。出遊請準備太陽帽、太陽眼鏡、薄長袖或洋蔥式穿搭，避免長時間曝曬。</p>
+    </div>
+    <div class="panel">
+      <h2>👕 寶貝們穿搭</h2>
+      <div class="grid">
+        <div class="card"><span class="tag pink">Day 1</span><h3>吊帶裝</h3></div>
+        <div class="card"><span class="tag orange">Day 2</span><h3>運動風</h3></div>
+        <div class="card"><span class="tag green">Day 3</span><h3>小美女風</h3></div>
+        <div class="card"><span class="tag purple">Day 4</span><h3>休閒</h3></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>📝 旅行備忘錄</h2>
+      <textarea id="memo" placeholder="在這裡記錄訂房編號、集合地點、想買的東西……"></textarea>
+      <p class="muted" id="memoStatus">輸入後會自動存在這台裝置。</p>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="主要功能">
+  <button class="nav-btn active" data-section="plan"><i class="fa-solid fa-route"></i>行程</button>
+  <button class="nav-btn" data-section="guide"><i class="fa-solid fa-map-location-dot"></i>導覽</button>
+  <button class="nav-btn" data-section="wallet"><i class="fa-solid fa-wallet"></i>記帳</button>
+  <button class="nav-btn" data-section="checklist"><i class="fa-solid fa-list-check"></i>清單</button>
+  <button class="nav-btn" data-section="info"><i class="fa-solid fa-circle-info"></i>資訊</button>
+</nav>
 
 <script>
-    // --- 1. CONFIGURATION AND DATA ---
-
-    // Initial Data Structure
-    const APP_DATA = {
-        exchangeRate: 0.22, // 1 JPY = 0.22 TWD (Initial value, user can change)
-        flights: [
-            { id: 'CI172', type: '去程', route: '桃園 (TPE) → 關西 (KIX)', time: '14:20 → 17:50' },
-            { id: 'CI173', type: '回程', route: '關西 (KIX) → 桃園 (TPE)', time: '19:00 → 21:00' },
-        ],
-        accommodations: [
-            { date: '1/21', name: '大阪關西機場奧德西斯套房酒店', check: 'Check-in: 19:00', map: 'https://maps.app.goo.gl/uB1yS4rD67yQJj5d8' },
-            { date: '1/22-23', name: '大阪難波日和酒店 (Hiyori Hotel Osaka Namba)', check: 'Check-in: 16:30', map: 'https://maps.app.goo.gl/9Qv9uP7xH4MvJjD46' },
-            { date: '1/24-25', name: '大津王子飯店', check: 'Check-in: 16:30', map: 'https://maps.app.goo.gl/8e5L2Q6f9vXgGjD6' },
-            { date: '1/26', name: '雄琴湯元館', check: 'Check-in: 15:30', map: 'https://maps.app.goo.gl/vK8nN2bX4e5QJjD3' },
-        ],
-        emergencyContacts: [
-            { name: '駐大阪辦事處', number: '+81-6-6440-3600', note: '備用' },
-            { name: '日本警察', number: '110', note: '緊急' },
-            { name: '救護車/火災', number: '119', note: '緊急' },
-            { name: '租車公司 (Nissan)', number: '06-6644-4123 (難波OCAT)', note: '道路救援' }
-        ],
-        itinerary: [
-            { date: '1/21 (三)', items: [
-                { time: '14:20', activity: '桃園機場起飛 (CI172)', type: 'flight', highlight: true },
-                { time: '17:50', activity: '抵達關西機場 (KIX)', type: 'flight', highlight: true },
-                { time: '18:30', activity: '交通：搭乘**酒店免費接駁巴士**前往飯店', type: 'transport' },
-                { time: '19:30', activity: '晚餐：**關西機場或臨空城內餐廳** (可選速食或輕食)', type: 'food', tags: [{ type: 'must-eat', text: '關西特色章魚燒' }] },
-                { time: '21:00', activity: '入住：大阪關西機場奧德西斯套房酒店', type: 'sleep' }
-            ]},
-            { date: '1/22 (四)', items: [
-                { time: '09:30', activity: '退房，前往臨空城', type: 'transport', highlight: true },
-                { time: '09:45', activity: '景點：**Rinku Premium Outlets** (臨空城)', type: 'activity', map: 'https://maps.app.goo.gl/g1F7h7Xw2QJjD3', timeRange: '10:00-20:00', duration: '約 5小時' },
-                { time: '15:00', activity: '交通：搭乘**南海電鐵**前往難波', type: 'transport', highlight: true },
-                { time: '16:00', activity: '入住：大阪難波日和酒店', type: 'sleep' },
-                { time: '17:00', activity: '景點：**電電街 (日本橋)** - 動漫宅首選', type: 'activity', map: 'https://maps.app.goo.gl/9P8E3R6F7H5K4L3M', timeRange: '約 11:00-20:00', duration: '3小時', tags: [{ type: 'must-buy', text: 'Mandarake、二手公仔' }] },
-                { time: '20:30', activity: '晚餐：難波週邊**裏難波居酒屋** (避開道頓堀主街)', type: 'food', tags: [{ type: 'must-eat', text: '肉吸い (牛肉湯拉麵)' }] }
-            ]},
-            { date: '1/23 (五)', items: [
-                { time: '08:00', activity: '飯店出發', type: 'transport', highlight: true },
-                { time: '08:15', activity: '美食：**木津市場** (Kizu Market)', type: 'food', map: 'https://maps.app.goo.gl/LRoLkMxvc22mqLc98?g_st=ac', timeRange: '早市 (至約12:00)', tags: [{ type: 'must-eat', text: '海鮮丼、まぐろ食堂' }] },
-                { time: '10:00', activity: '景點：**天神橋筋商店街** (日本最長商店街)', type: 'activity', map: 'https://maps.app.goo.gl/8E7D6C5B4A3Z2Y1X', duration: '約 2小時' },
-                { time: '12:30', activity: '午餐：天神橋筋商店街內隨選', type: 'food' },
-                { time: '14:00', activity: '景點：**梅田 - 動漫/百貨購物**', type: 'activity', map: 'https://maps.app.goo.gl/P8F7D6G5H4J3K2L1', duration: '約 4小時', tags: [{ type: 'must-buy', text: 'Animate梅田店' }, { type: 'must-buy', text: 'Mandarake梅田店' }] },
-                { time: '18:00', activity: '晚餐：梅田或返回難波用餐', type: 'food' },
-                { time: '20:00', activity: '返回難波日和酒店', type: 'sleep' }
-            ]},
-            { date: '1/24 (六)', items: [
-                { time: '09:00', activity: '飯店出發前往租車公司', type: 'transport', highlight: true },
-                { time: '09:30', activity: '租車：**Nissan Rent a car Namba OCAT**', type: 'transport', map: 'https://maps.app.goo.gl/J9S7R6Q5P4O3N2M1', tags: [{ type: 'important', text: '確認預約代號/加滿油' }] },
-                { time: '10:30', activity: '自駕啟程 → **好市多** (中途停留)', type: 'transport' },
-                { time: '11:30', activity: '景點：**好市多** (中途補給)', type: 'activity', map: 'https://maps.app.goo.gl/9J8H7G6F5E4D3C2B', duration: '約 1小時' },
-                { time: '13:00', activity: '景點：**彥根城** (日本國寶級城堡)', type: 'activity', map: 'https://maps.app.goo.gl/M5N4L3K2J1H9G8F7', duration: '約 2小時', tags: [{ type: 'must-see', text: '彥根喵出現時間' }] },
-                { time: '15:30', activity: '自駕前往：大津王子飯店', type: 'transport' },
-                { time: '16:30', activity: '入住：大津王子飯店', type: 'sleep' }
-            ]},
-            { date: '1/25 (日)', items: [
-                { time: '09:00', activity: '飯店出發', type: 'transport', highlight: true },
-                { time: '10:00', activity: '景點：**黑壁廣場** (玻璃工藝與傳統建築)', type: 'activity', map: 'https://maps.app.goo.gl/N2M1L3K4J5H6G7F8', duration: '約 2小時', tags: [{ type: 'must-buy', text: '玻璃工藝品' }] },
-                { time: '12:00', activity: '午餐：黑壁廣場週邊', type: 'food' },
-                { time: '14:00', activity: '景點：**近江八幡** (水鄉與八幡堀)', type: 'activity', map: 'https://maps.app.goo.gl/P9O8I7H6G5F4E3D2', duration: '約 3小時' },
-                { time: '17:30', activity: '自駕返回：大津王子飯店', type: 'transport' },
-                { time: '19:00', activity: '晚餐：大津王子飯店或週邊', type: 'food' }
-            ]},
-            { date: '1/26 (一)', items: [
-                { time: '09:00', activity: '飯店出發', type: 'transport', highlight: true },
-                { time: '10:00', activity: '景點：**琵琶湖山谷** (Biwako Valley)', type: 'activity', map: 'https://maps.app.goo.gl/R5Q4P3O2N1M9L8K7', timeRange: '纜車營運時間需確認', duration: '約 5小時', tags: [{ type: 'important', text: '確認纜車開放狀況' }, { type: 'must-see', text: '雪景與琵琶湖平台' }] },
-                { time: '12:30', activity: '午餐：山頂景觀餐廳', type: 'food' },
-                { time: '15:30', activity: '入住：**雄琴湯元館** (享受溫泉)', type: 'sleep' },
-                { time: '18:30', activity: '晚餐：旅館內**會席料理**', type: 'food', highlight: true }
-            ]},
-            { date: '1/27 (二)', items: [
-                { time: '09:30', activity: '溫泉旅館退房，前往宇治', type: 'transport', highlight: true },
-                { time: '10:30', activity: '景點：**宇治** (Uji)', type: 'activity', map: 'https://maps.app.goo.gl/8S7R6Q5P4O3N2M1K', duration: '約 3小時', tags: [{ type: 'must-eat', text: '宇治抹茶聖代 (中村藤吉)' }, { type: 'must-see', text: '平等院' }] },
-                { time: '13:30', activity: '午餐：宇治簡餐', type: 'food' },
-                { time: '14:00', activity: '交通：自駕回程至難波 OCAT', type: 'transport', highlight: true },
-                { time: '16:00', activity: '還車：**Nissan Rent a car Namba OCAT**', type: 'transport', highlight: true, tags: [{ type: 'important', text: '還車前請加滿油' }] },
-                { time: '17:00', activity: '交通：前往關西機場 (KIX)', type: 'transport' },
-                { time: '19:00', activity: '關西機場起飛 (CI173)', type: 'flight', highlight: true }
-            ]}
-        ]
-    };
-
-    // Checklist data (initial state)
-    const INITIAL_CHECKLIST = [
-        "護照、簽證", "網卡/eSIM", "日幣現金、信用卡", "國際駕照", "保暖衣物 (洋蔥式穿法)",
-        "個人常備藥品", "轉換插頭", "輕便雨具", "預約文件列印 (機票/住宿/租車)"
-    ];
-
-    // LocalStorage Keys
-    const LS_KEY_WALLET = 'travel_app_wallet';
-    const LS_KEY_CHECKLIST = 'travel_app_checklist';
-    const LS_KEY_MEMO = 'travel_app_memo';
-    const LS_KEY_RATE = 'travel_app_rate';
-
-
-    // --- 2. CORE UTILITY FUNCTIONS ---
-
-    function loadLocalStorage(key, defaultValue) {
-        try {
-            const data = localStorage.getItem(key);
-            if (data) return JSON.parse(data);
-            return defaultValue;
-        } catch (e) {
-            console.error("Error loading localStorage:", key, e);
-            return defaultValue;
-        }
+const mapUrl = query => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+const APP_DATA = {
+  days: [
+    {
+      label:'Day 1', date:'11/21（六）', route:'台北 → 台中', stay:'Hotel Z 逢甲', stayQuery:'Hotel Z 逢甲',
+      items:[
+        {time:'08:30–11:00', title:'碧湖國小運動會', desc:'先陪寶貝參加運動會，為旅行暖身。', maps:[['碧湖國小','碧湖國小 台北']]},
+        {time:'12:00–13:00', title:'午餐：麥當勞', desc:'簡單快速補充體力，準備出發。', maps:[]},
+        {time:'14:30–16:00', title:'景點二選一', desc:'南庄老街・桂花巷\n或垂坤食品・旗艦店', maps:[['南庄老街','南庄老街 桂花巷'],['垂坤食品','垂坤食品 旗艦店']]},
+        {time:'17:00–18:00', title:'飯店 Check-in、休息', desc:'抵達台中飯店時，記得帶上嬰兒推車。', maps:[['Hotel Z 逢甲','Hotel Z 逢甲']]},
+        {time:'18:30', title:'晚餐：逢甲夜市', desc:'自由活動，慢慢逛、慢慢吃。', maps:[['逢甲夜市','逢甲夜市']]}
+      ]
+    },
+    {
+      label:'Day 2', date:'11/22（日）', route:'台中 → 埔里 → 清境', stay:'清境雲的故鄉', stayQuery:'清境雲的故鄉',
+      items:[
+        {time:'08:30–09:00', title:'飯店早餐', desc:'吃飽再前往埔里。', maps:[]},
+        {time:'10:00–11:30', title:'埔里半日遊', desc:'元首館（室內景點）\n水与松萌萌園（戶外景點）', maps:[['元首館','元首館 埔里'],['水与松萌萌園','水与松萌萌園 埔里']]},
+        {time:'11:45–12:30', title:'午餐二選一', desc:'蘇媽媽湯圓\n或本味瓦罐煨湯', maps:[['蘇媽媽湯圓','蘇媽媽湯圓 埔里'],['本味瓦罐煨湯','本味瓦罐煨湯 埔里']]},
+        {time:'13:00–14:00', title:'埔里觀光', desc:'Feeling18、娜味小姐', maps:[['Feeling18','Feeling18 埔里'],['娜味小姐','娜味小姐 埔里']]},
+        {time:'15:00–16:00', title:'飯店 Check-in、休息', desc:'抵達清境飯店，不需要帶嬰兒推車。', maps:[['清境雲的故鄉','清境雲的故鄉']]},
+        {time:'16:00–18:00', title:'清境農場小瑞士花園', desc:'16:30 音樂水舞秀。園區禁帶外食飲料，保溫瓶、開水、副食品除外。', maps:[['小瑞士花園','清境農場小瑞士花園']]},
+        {time:'18:30–20:00', title:'晚餐：好雞婆土雞城', desc:'享用山上晚餐。', maps:[['好雞婆土雞城','好雞婆土雞城 清境']]}
+      ]
+    },
+    {
+      label:'Day 3', date:'11/23（一）', route:'清境 → 合歡山武嶺', stay:'清境雲的故鄉', stayQuery:'清境雲的故鄉',
+      items:[
+        {time:'04:00–07:00', title:'合歡山日出專車', desc:'早起看日出，記得穿暖一點。', maps:[['合歡山武嶺','合歡山武嶺']]},
+        {time:'08:00–09:00', title:'飯店早餐', desc:'回飯店補充體力、稍作休息。', maps:[]},
+        {time:'12:00–13:30', title:'午餐：清境沐四季景觀餐廳', desc:'邊吃午餐邊看山景。', maps:[['沐四季景觀餐廳','清境沐四季景觀餐廳']]},
+        {time:'14:00–17:30', title:'高空觀景步道、餵羊、馬術秀', desc:'清境農場親子活動時間。', maps:[['清境農場','清境農場'],['高空觀景步道','清境高空觀景步道']]},
+        {time:'18:00–19:30', title:'晚餐：春大地火鍋城', desc:'山上夜晚吃火鍋最剛好。', maps:[['春大地火鍋城','春大地火鍋城 清境']]}
+      ]
+    },
+    {
+      label:'Day 4', date:'11/24（二）', route:'清境 → 溫暖的家', stay:'旅程圓滿 ♥', stayQuery:'',
+      items:[
+        {time:'08:30–09:30', title:'飯店早餐', desc:'慢慢吃早餐，整理行李。', maps:[]},
+        {time:'11:00', title:'飯店退房', desc:'確認手機、充電器和寶貝用品都有帶走。', maps:[['清境雲的故鄉','清境雲的故鄉']]},
+        {time:'途中', title:'泰安服務區休息', desc:'回程中途休息、伸展一下。', maps:[['泰安服務區','泰安服務區']]},
+        {time:'14:30', title:'永安漁港午晚餐', desc:'回程前的海鮮大餐。', maps:[['永安漁港','永安漁港']]},
+        {time:'18:00', title:'抵達溫暖的家', desc:'四天三夜家庭旅遊圓滿完成。', maps:[]}
+      ]
     }
+  ],
+  guide:[
+    {tag:'Day 1', cls:'pink', title:'南庄老街・桂花巷', text:'適合散步、吃小吃和拍照；如果時間或體力有限，也可以改去垂坤食品旗艦店採買。', query:'南庄老街 桂花巷'},
+    {tag:'Day 1', cls:'pink', title:'逢甲夜市', text:'晚餐自由活動，建議先決定集合地點，避免人多走散。', query:'逢甲夜市'},
+    {tag:'Day 2', cls:'orange', title:'埔里親子景點', text:'元首館是室內景點，水与松萌萌園是戶外景點，可依天氣和寶貝體力調整停留時間。', query:'水与松萌萌園 埔里'},
+    {tag:'Day 2', cls:'orange', title:'清境農場小瑞士花園', text:'16:30 有音樂水舞秀。園區禁帶外食飲料，保溫瓶、開水、副食品除外。', query:'清境農場小瑞士花園'},
+    {tag:'Day 3', cls:'green', title:'合歡山日出', text:'清晨氣溫低，請準備保暖外套、帽子和手套；高山紫外線強，也要做好防曬。', query:'合歡山武嶺'},
+    {tag:'Day 3', cls:'green', title:'清境農場', text:'下午安排高空觀景步道、餵羊和馬術秀，穿好走的鞋子會比較舒服。', query:'清境農場'},
+    {tag:'Day 4', cls:'purple', title:'永安漁港', text:'回程午晚餐地點，吃飽後再回家。', query:'永安漁港'}
+  ],
+  hotels:[
+    {date:'11/21', name:'Hotel Z 逢甲', note:'抵達台中飯店須帶上嬰兒推車。', query:'Hotel Z 逢甲'},
+    {date:'11/22–11/24', name:'清境雲的故鄉', note:'抵達清境飯店不需要帶嬰兒推車。', query:'清境雲的故鄉'}
+  ],
+  defaultChecks:['攜帶孩童健保卡','太陽帽與太陽眼鏡','薄長袖或洋蔥式穿搭','保暖外套（合歡山日出）','保溫瓶、開水與副食品','嬰兒推車（台中飯店使用）','手機充電器與行動電源','常用藥品與防曬用品']
+};
 
-    function saveLocalStorage(key, data) {
-        try {
-            localStorage.setItem(key, JSON.stringify(data));
-        } catch (e) {
-            console.error("Error saving localStorage:", key, e);
-        }
-    }
+let currentDay = 0;
+const dayTabs = document.getElementById('dayTabs');
+const dayContent = document.getElementById('dayContent');
 
-    // --- 3. TAB NAVIGATION ---
+function renderDayTabs(){
+  dayTabs.innerHTML = APP_DATA.days.map((day,index)=>`
+    <button class="day-btn ${index===currentDay?'active':''}" data-day="${index}">${day.label}<small>${day.date}</small></button>
+  `).join('');
+  dayTabs.querySelectorAll('.day-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    currentDay = Number(btn.dataset.day); renderDayTabs(); renderDay();
+  }));
+}
+function mapButtons(maps){
+  if(!maps.length) return '';
+  return `<div class="maps">${maps.map(([label,query])=>`<a class="map-btn" href="${mapUrl(query)}" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i>${label}</a>`).join('')}</div>`;
+}
+function renderDay(){
+  const day = APP_DATA.days[currentDay];
+  dayContent.innerHTML = `
+    <div class="day-head c${currentDay}"><h2>${day.label}｜${day.date}</h2><p>${day.route}</p></div>
+    <div class="timeline">
+      ${day.items.map(item=>`<article class="item"><div class="time">${item.time}</div><div><h3>${item.title}</h3><p>${item.desc}</p>${mapButtons(item.maps)}</div></article>`).join('')}
+    </div>
+    <div class="stay"><div>🛏️ <strong>住宿：${day.stay}</strong></div>${day.stayQuery?mapButtons([['Google 地圖導航',day.stayQuery]]):''}</div>`;
+}
+function renderGuide(){
+  document.getElementById('guideGrid').innerHTML = APP_DATA.guide.map(item=>`
+    <article class="card"><span class="tag ${item.cls}">${item.tag}</span><h3>${item.title}</h3><p>${item.text}</p>${mapButtons([['Google 地圖',item.query]])}</article>
+  `).join('');
+}
+function renderHotels(){
+  document.getElementById('hotelList').innerHTML = APP_DATA.hotels.map(hotel=>`
+    <div class="row"><div><strong>${hotel.name}</strong><div class="muted">${hotel.date}｜${hotel.note}</div></div>${mapButtons([['導航',hotel.query]])}</div>
+  `).join('');
+}
 
-    let currentTab = 'plan';
+const store = {
+  get(key, fallback){ try{return JSON.parse(localStorage.getItem(key)) ?? fallback}catch{return fallback} },
+  set(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+};
+let expenses = store.get('familyTripExpenses', []);
+let checks = store.get('familyTripChecks', APP_DATA.defaultChecks.map(text=>({text,done:false})));
 
-    function showTab(tabId) {
-        currentTab = tabId;
-        const content = document.getElementById('content');
-        content.innerHTML = ''; // Clear content
+function renderExpenses(){
+  const total = expenses.reduce((sum,item)=>sum+Number(item.amount||0),0);
+  document.getElementById('expenseTotal').textContent = 'NT$ ' + total.toLocaleString('zh-TW');
+  document.getElementById('expenseList').innerHTML = expenses.length ? expenses.map((item,index)=>`
+    <div class="row"><div><strong>${item.name}</strong><div class="muted">${item.date}</div></div><div><strong>NT$ ${Number(item.amount).toLocaleString('zh-TW')}</strong> <button class="delete" data-delete-expense="${index}">刪除</button></div></div>
+  `).join('') : '<p class="muted">還沒有支出紀錄。</p>';
+  document.querySelectorAll('[data-delete-expense]').forEach(btn=>btn.addEventListener('click',()=>{
+    expenses.splice(Number(btn.dataset.deleteExpense),1); store.set('familyTripExpenses',expenses); renderExpenses();
+  }));
+}
+function renderChecks(){
+  document.getElementById('checkList').innerHTML = checks.map((item,index)=>`
+    <label class="check ${item.done?'done':''}"><input type="checkbox" data-check="${index}" ${item.done?'checked':''}><span>${item.text}</span></label>
+  `).join('');
+  document.querySelectorAll('[data-check]').forEach(box=>box.addEventListener('change',()=>{
+    checks[Number(box.dataset.check)].done = box.checked; store.set('familyTripChecks',checks); renderChecks();
+  }));
+}
 
-        // Deactivate all nav items
-        document.querySelectorAll('.muji-nav-item').forEach(btn => {
-            btn.classList.remove('active');
-        });
+document.getElementById('expenseForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  const name=document.getElementById('expenseName').value.trim();
+  const amount=Number(document.getElementById('expenseAmount').value);
+  if(!name || !(amount>=0)) return;
+  expenses.unshift({name,amount,date:new Date().toLocaleString('zh-TW')});
+  store.set('familyTripExpenses',expenses); event.target.reset(); renderExpenses();
+});
+document.getElementById('checkForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  const text=document.getElementById('checkInput').value.trim(); if(!text) return;
+  checks.push({text,done:false}); store.set('familyTripChecks',checks); event.target.reset(); renderChecks();
+});
+const memo=document.getElementById('memo');
+memo.value=localStorage.getItem('familyTripMemo')||'';
+memo.addEventListener('input',()=>{
+  localStorage.setItem('familyTripMemo',memo.value);
+  document.getElementById('memoStatus').textContent='已自動儲存於這台裝置。';
+});
+document.querySelectorAll('.nav-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.nav-btn').forEach(item=>item.classList.toggle('active',item===btn));
+  document.querySelectorAll('.section').forEach(section=>section.classList.toggle('active',section.id===btn.dataset.section));
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
 
-        // Activate the selected nav item
-        const activeBtn = document.querySelector(`.muji-nav-item[data-tab="${tabId}"]`);
-        if (activeBtn) activeBtn.classList.add('active');
-
-        // Render the requested tab
-        switch (tabId) {
-            case 'plan':
-                renderPlanTab();
-                break;
-            case 'guide':
-                renderGuideTab();
-                break;
-            case 'wallet':
-                renderWalletTab();
-                break;
-            case 'lists':
-                renderListsTab();
-                break;
-            case 'info':
-                renderInfoTab();
-                break;
-        }
-        window.scrollTo(0, 0); // Scroll to top on tab switch
-    }
-
-    // --- 4. RENDER PLAN (行程表) ---
-
-    function renderPlanTab() {
-        const content = document.getElementById('content');
-        let html = `<h1 class="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b border-gray-200">✈️ 旅遊行程表 (PLAN)</h1>`;
-
-        APP_DATA.itinerary.forEach(day => {
-            html += `
-                <div class="mb-8">
-                    <div class="muji-card p-4 mb-4 bg-gray-100/80 sticky top-0 z-10">
-                        <h2 class="text-xl font-semibold text-gray-700">${day.date}</h2>
-                    </div>
-                    <div class="relative">
-                        <div class="timeline-bar absolute h-full left-0 top-0"></div>
-                        ${day.items.map(item => `
-                            <div class="flex mb-6 relative">
-                                <div class="timeline-dot absolute top-1 left-0 transform -translate-x-1/2"></div>
-                                <div class="pl-8 flex-1">
-                                    <div class="muji-card p-3">
-                                        <p class="text-sm font-medium text-gray-500 mb-1">
-                                            ${item.highlight ? `<span class="highlight-time">${item.time} 出發</span>` : `<span class="text-base font-semibold">${item.time}</span>`}
-                                            ${item.timeRange ? `<span class="text-xs ml-2 text-blue-500"> (${item.timeRange})</span>` : ''}
-                                        </p>
-                                        <p class="text-lg font-medium text-gray-800 mb-2">${item.activity}</p>
-
-                                        ${item.tags ? item.tags.map(tag => `<span class="text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full ${tag.type === 'must-eat' ? 'tag-must-eat' : tag.type === 'must-buy' ? 'tag-must-buy' : 'tag-important'}">${tag.text}</span>`).join('') : ''}
-                                        
-                                        ${item.map ? `<a href="${item.map}" target="_blank" class="mt-2 inline-flex items-center text-sm text-white bg-green-600 hover:bg-green-700 p-2 rounded-lg transition-colors shadow-md">
-                                            <i class="fas fa-location-dot mr-1"></i> Google 地圖
-                                        </a>` : ''}
-                                        
-                                        ${item.type === 'sleep' ? APP_DATA.accommodations.filter(acc => acc.date.includes(day.date.split(' ')[0].substring(0, 4))).map(acc => `<p class="mt-2 text-sm text-gray-600 border-t pt-2">${acc.check}</p>`).join('') : ''}
-                                    </div>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-        });
-        content.innerHTML = html;
-    }
-
-    // --- 5. RENDER GUIDE (深度導覽) ---
-
-    const GUIDE_CONTENT = [
-        {
-            title: '木津市場：大阪人的廚房',
-            icon: 'fa-fish-fins',
-            content: '木津市場是大阪歷史悠久的市場，雖然不像黑門市場那樣觀光化，但這裡有最地道、最新鮮的海產和蔬菜。清晨是市場最熱鬧的時候，即使錯過競標，仍可享受市場周邊的平價海鮮丼和壽司。**冷知識：** 市場內的大國主神社供奉著商業之神，許多商販會在開市前來參拜。**必點：** 著名的「まぐろ食堂」的鮪魚定食，通常需要排隊。'
-        },
-        {
-            title: '琵琶湖山谷：眺望日本第一大湖',
-            icon: 'fa-mountain-sun',
-            content: '琵琶湖山谷位於打見山和蓬萊山頂，可搭乘日本最快的纜車之一直達山頂。在冬季，這裡變身為滑雪場，即使不滑雪，山頂的「琵琶湖平台」也提供令人屏息的湖景視野。**貼心提醒：** 冬季山區氣溫極低，且纜車可能因強風停運，出發前務必查詢官網。'
-        },
-        {
-            title: '彥根城：國寶與吉祥物',
-            icon: 'fa-archway',
-            content: '彥根城是日本僅存的五座國寶級天守之一，保存狀態良好。它完美地展現了江戶時代的築城技術。**必看：** 城堡的吉祥物「彥根喵」（ひこにゃん），它會在固定的時間點現身，萌度破表。不要錯過城下的玄宮園，它是模仿唐朝瀟湘八景建造的日式庭園。'
-        }
-    ];
-
-    function renderGuideTab() {
-        const content = document.getElementById('content');
-        let html = `<h1 class="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b border-gray-200">📖 深度導覽 (GUIDE)</h1>`;
-
-        GUIDE_CONTENT.forEach(item => {
-            html += `
-                <div class="muji-card p-5 mb-6">
-                    <h2 class="text-xl font-bold text-red-700 mb-3 border-b pb-2"><i class="fas ${item.icon} mr-2"></i>${item.title}</h2>
-                    <p class="text-gray-700 leading-relaxed">${item.content}</p>
-                </div>
-            `;
-        });
-
-        // OpenStreetMap iframe
-        html += `
-            <div class="muji-card p-5 mb-6">
-                <h2 class="text-xl font-bold text-gray-700 mb-3 border-b pb-2"><i class="fas fa-globe mr-2"></i>景點地圖參考：琵琶湖山谷</h2>
-                <div class="aspect-video overflow-hidden rounded-lg">
-                    <iframe 
-                        width="100%" 
-                        height="300" 
-                        frameborder="0" 
-                        scrolling="no" 
-                        marginheight="0" 
-                        marginwidth="0" 
-                        src="https://www.openstreetmap.org/export/embed.html?bbox=135.91%2C35.25%2C136.01%2C35.35&layer=mapnik&marker=35.305%2C135.965" 
-                        style="border: 1px solid black">
-                    </iframe>
-                </div>
-                <small class="text-gray-500 mt-2 block">地圖中心點：琵琶湖山谷參考位置</small>
-            </div>
-        `;
-        content.innerHTML = html;
-    }
-
-    // --- 6. RENDER WALLET (記帳與匯率) ---
-
-    // Global variable for current calculator input
-    let currentInput = '0';
-    let currentOperator = null;
-    let previousValue = null;
-    let waitingForNewInput = true;
-
-    function getExchangeRate() {
-        const rate = loadLocalStorage(LS_KEY_RATE, APP_DATA.exchangeRate);
-        document.getElementById('exchange-rate-input').value = rate;
-        return rate;
-    }
-
-    function setExchangeRate() {
-        const input = document.getElementById('exchange-rate-input').value;
-        const newRate = parseFloat(input);
-        if (!isNaN(newRate) && newRate > 0) {
-            APP_DATA.exchangeRate = newRate;
-            saveLocalStorage(LS_KEY_RATE, newRate);
-            alertMessage('匯率已更新！', 'bg-green-100 text-green-700');
-            renderWalletTab(); // Re-render to update list
-        } else {
-            alertMessage('請輸入有效的匯率數字。', 'bg-red-100 text-red-700');
-        }
-    }
-    
-    // Calculator logic
-    function updateDisplay(value) {
-        document.getElementById('calc-display-jpy').value = value;
-    }
-
-    function calculateResult(rate) {
-        try {
-            // Use Function constructor for safe calculation of the string expression
-            const totalJPY = new Function('return ' + currentInput)();
-            const totalTWD = totalJPY * rate;
-            
-            document.getElementById('calc-display-jpy').value = totalJPY.toFixed(0);
-            document.getElementById('calc-display-twd').value = totalTWD.toFixed(0);
-            
-            currentInput = String(totalJPY);
-            previousValue = null;
-            currentOperator = null;
-            waitingForNewInput = true;
-
-        } catch (e) {
-            updateDisplay('錯誤');
-            currentInput = '0';
-            previousValue = null;
-            currentOperator = null;
-            waitingForNewInput = true;
-        }
-    }
-
-    function handleCalculatorInput(type, value) {
-        const rate = getExchangeRate();
-        
-        if (type === 'number' || type === 'operator') {
-            if (currentInput === '0' || waitingForNewInput) {
-                currentInput = type === 'number' ? value : currentInput;
-                waitingForNewInput = false;
-            } else {
-                currentInput += value;
-            }
-        } else if (type === 'decimal') {
-            if (waitingForNewInput) {
-                currentInput = '0.';
-                waitingForNewInput = false;
-            } else if (!currentInput.includes('.')) {
-                currentInput += '.';
-            }
-        } else if (type === 'clear') {
-            currentInput = '0';
-            currentOperator = null;
-            previousValue = null;
-            waitingForNewInput = true;
-            document.getElementById('calc-display-twd').value = '0';
-        } else if (type === 'equals') {
-            calculateResult(rate);
-        }
-
-        updateDisplay(currentInput);
-        
-        // Simple real-time conversion update for TWD display (without full calculation)
-        try {
-            const currentJPY = new Function('return ' + currentInput)();
-            document.getElementById('calc-display-twd').value = (currentJPY * rate).toFixed(0);
-        } catch(e) {
-            // Ignore temporary calculation errors during input
-        }
-    }
-    
-    // Expense Tracker Logic
-    function addExpense() {
-        const item = document.getElementById('expense-item').value.trim();
-        const jpy = parseFloat(document.getElementById('expense-jpy').value);
-        const imageBase64 = document.getElementById('expense-image-base64').value;
-
-        if (!item || isNaN(jpy) || jpy <= 0) {
-            alertMessage('請輸入有效的品項和日幣金額。', 'bg-red-100 text-red-700');
-            return;
-        }
-
-        const expenses = loadLocalStorage(LS_KEY_WALLET, []);
-        const newExpense = {
-            id: Date.now(),
-            item: item,
-            jpy: jpy,
-            twd: (jpy * APP_DATA.exchangeRate).toFixed(0),
-            date: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
-            image: imageBase64 
-        };
-        expenses.unshift(newExpense);
-        saveLocalStorage(LS_KEY_WALLET, expenses);
-
-        // Clear inputs
-        document.getElementById('expense-item').value = '';
-        document.getElementById('expense-jpy').value = '';
-        document.getElementById('expense-image-base64').value = '';
-        document.getElementById('image-preview').innerHTML = '';
-        alertMessage('記帳成功！', 'bg-green-100 text-green-700');
-        renderWalletList();
-    }
-    
-    function deleteExpense(id) {
-        if (!confirm('確定刪除此筆記帳？')) return;
-        let expenses = loadLocalStorage(LS_KEY_WALLET, []);
-        expenses = expenses.filter(e => e.id !== id);
-        saveLocalStorage(LS_KEY_WALLET, expenses);
-        renderWalletList();
-    }
-    
-    // Image Compression and Base64 Conversion
-    function handleImageUpload(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const img = new Image();
-            img.onload = function() {
-                const canvas = document.createElement('canvas');
-                const MAX_WIDTH = 200;
-                const scale = MAX_WIDTH / img.width;
-                const width = MAX_WIDTH;
-                const height = img.height * scale;
-
-                canvas.width = width;
-                canvas.height = height;
-
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, width, height);
-
-                const base64Image = canvas.toDataURL('image/jpeg', 0.7); // Compress to JPEG 70% quality
-                document.getElementById('expense-image-base64').value = base64Image;
-                
-                // Show preview
-                document.getElementById('image-preview').innerHTML = `<img src="${base64Image}" class="h-10 w-10 object-cover rounded-md border border-gray-300 mr-2" alt="預覽">`;
-            };
-            img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-    }
-    
-    function renderWalletList() {
-        const expenses = loadLocalStorage(LS_KEY_WALLET, []);
-        const rate = getExchangeRate();
-        const listContainer = document.getElementById('wallet-list');
-        const totalContainer = document.getElementById('wallet-total');
-        
-        if (!listContainer || !totalContainer) return;
-
-        let totalJPY = 0;
-        let listHTML = '';
-
-        expenses.forEach(e => {
-            totalJPY += e.jpy;
-            const twdAmount = (e.jpy * rate).toFixed(0);
-            
-            listHTML += `
-                <div class="flex justify-between items-center p-3 mb-2 muji-card">
-                    <div class="flex items-center flex-1">
-                        ${e.image ? `<img src="${e.image}" class="h-10 w-10 object-cover rounded-md border border-gray-300 mr-3 flex-shrink-0" alt="縮圖">` : ''}
-                        <div>
-                            <p class="font-medium text-gray-800">${e.item}</p>
-                            <p class="text-xs text-gray-500">${e.date}</p>
-                        </div>
-                    </div>
-                    <div class="text-right flex-shrink-0">
-                        <p class="font-semibold text-lg text-red-600">${e.jpy.toFixed(0)} JPY</p>
-                        <p class="text-sm text-gray-500">約 ${twdAmount} TWD</p>
-                    </div>
-                    <button onclick="deleteExpense(${e.id})" class="ml-3 text-gray-400 hover:text-red-500 transition-colors">
-                        <i class="fas fa-trash-can"></i>
-                    </button>
-                </div>
-            `;
-        });
-
-        const totalTWD = (totalJPY * rate).toFixed(0);
-        totalContainer.innerHTML = `
-            <p class="text-lg font-bold text-gray-800">總計花費：</p>
-            <p class="text-2xl font-extrabold text-red-700">${totalJPY.toFixed(0)} JPY</p>
-            <p class="text-lg font-bold text-gray-600">約 ${totalTWD} TWD</p>
-        `;
-        listContainer.innerHTML = listHTML || '<p class="text-center text-gray-500 py-4">目前沒有記帳記錄。</p>';
-    }
-
-    function renderWalletTab() {
-        const content = document.getElementById('content');
-        content.innerHTML = `
-            <h1 class="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b border-gray-200">💰 記帳與匯率 (WALLET)</h1>
-
-            <!-- Exchange Rate Section -->
-            <div class="muji-card p-4 mb-6">
-                <h2 class="text-xl font-semibold text-gray-700 mb-3 border-b pb-2">匯率設定 (1 JPY = TWD)</h2>
-                <div class="flex items-center space-x-2">
-                    <input type="number" id="exchange-rate-input" step="0.0001" class="flex-1 p-2 border border-gray-300 rounded-lg focus:ring-1 focus:ring-gray-400" placeholder="0.22">
-                    <button onclick="setExchangeRate()" class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition-colors shadow-md flex-shrink-0">
-                        <i class="fas fa-check"></i> 更新
-                    </button>
-                </div>
-            </div>
-            
-            <!-- Currency Converter -->
-            <div class="muji-card p-4 mb-6">
-                <h2 class="text-xl font-semibold text-gray-700 mb-3 border-b pb-2">即時換算 (日幣計算機)</h2>
-                <div class="mb-4">
-                    <input type="text" id="calc-display-jpy" class="w-full text-right text-3xl font-light p-3 mb-1 border-b border-gray-300 bg-gray-50 rounded-t-lg" value="0" readonly>
-                    <input type="text" id="calc-display-twd" class="w-full text-right text-xl font-medium p-2 text-gray-600 bg-gray-50 rounded-b-lg" value="0 TWD" readonly>
-                </div>
-                <div class="grid grid-cols-4 gap-2 wallet-keypad">
-                    ${['C', '/', '*', '-'].map(op => `<button onclick="handleCalculatorInput('clear', '${op}')" class="bg-gray-200 text-gray-700 p-4 text-xl rounded-lg font-medium">${op === 'C' ? 'C' : op}</button>`).join('')}
-                    ${['7', '8', '9', '+', '4', '5', '6'].map(val => `<button onclick="handleCalculatorInput('${isNaN(val) ? 'operator' : 'number'}', '${val}')" class="bg-white border border-gray-200 p-4 text-xl rounded-lg font-medium">${val}</button>`).join('')}
-                    <button onclick="handleCalculatorInput('operator', '+')" class="bg-white border border-gray-200 p-4 text-xl rounded-lg font-medium row-span-2">+</button>
-                    ${['1', '2', '3'].map(val => `<button onclick="handleCalculatorInput('number', '${val}')" class="bg-white border border-gray-200 p-4 text-xl rounded-lg font-medium">${val}</button>`).join('')}
-                    <button onclick="handleCalculatorInput('number', '0')" class="bg-white border border-gray-200 p-4 text-xl rounded-lg font-medium col-span-2">0</button>
-                    <button onclick="handleCalculatorInput('decimal', '.')" class="bg-white border border-gray-200 p-4 text-xl rounded-lg font-medium">.</button>
-                    <button onclick="handleCalculatorInput('equals', '=')" class="bg-red-500 text-white p-4 text-xl rounded-lg font-medium">=</button>
-                </div>
-            </div>
-
-            <!-- Expense Tracker Form -->
-            <div class="muji-card p-4 mb-6">
-                <h2 class="text-xl font-semibold text-gray-700 mb-3 border-b pb-2">新增消費</h2>
-                <input type="text" id="expense-item" placeholder="品項名稱 (例: 宇治抹茶聖代)" class="w-full p-2 mb-3 border border-gray-300 rounded-lg focus:ring-1 focus:ring-gray-400">
-                <input type="number" id="expense-jpy" placeholder="日幣金額 (JPY)" class="w-full p-2 mb-3 border border-gray-300 rounded-lg focus:ring-1 focus:ring-gray-400">
-                
-                <!-- Hidden input for Base64 image data -->
-                <input type="hidden" id="expense-image-base64" value="">
-                
-                <div class="flex items-center justify-between mb-3">
-                    <label for="image-upload" class="bg-gray-200 text-gray-700 p-2 rounded-lg cursor-pointer hover:bg-gray-300 transition-colors flex items-center">
-                        <i class="fas fa-camera mr-2"></i> 拍照/上傳收據
-                    </label>
-                    <input type="file" id="image-upload" accept="image/*" capture="camera" onchange="handleImageUpload(event)" class="hidden">
-                    <div id="image-preview" class="flex items-center"></div>
-                </div>
-
-                <button onclick="addExpense()" class="w-full bg-green-600 text-white p-3 rounded-lg hover:bg-green-700 transition-colors shadow-md">
-                    <i class="fas fa-plus-circle mr-2"></i> 儲存記帳
-                </button>
-            </div>
-            
-            <!-- Expense List & Total -->
-            <div class="muji-card p-4">
-                <div class="flex justify-between items-end mb-4 border-b pb-2">
-                    <h2 class="text-xl font-semibold text-gray-700">記帳歷史</h2>
-                    <div id="wallet-total" class="text-right"></div>
-                </div>
-                <div id="wallet-list">
-                    <!-- List items rendered by JS -->
-                </div>
-            </div>
-        `;
-        getExchangeRate(); // Load initial rate
-        renderWalletList();
-        
-        // Re-initialize calculator display
-        updateDisplay(currentInput); 
-        handleCalculatorInput('equals');
-    }
-
-    // --- 7. RENDER LISTS (清單) ---
-
-    function toggleChecklistItem(index) {
-        let checklist = loadLocalStorage(LS_KEY_CHECKLIST, INITIAL_CHECKLIST.map(item => ({ item, checked: false })));
-        checklist[index].checked = !checklist[index].checked;
-        saveLocalStorage(LS_KEY_CHECKLIST, checklist);
-        renderChecklist();
-    }
-
-    function renderChecklist() {
-        const listContainer = document.getElementById('checklist-container');
-        if (!listContainer) return;
-
-        const checklist = loadLocalStorage(LS_KEY_CHECKLIST, INITIAL_CHECKLIST.map(item => ({ item, checked: false })));
-        
-        listContainer.innerHTML = checklist.map((item, index) => `
-            <div class="flex items-center p-3 mb-2 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer" onclick="toggleChecklistItem(${index})">
-                <input type="checkbox" ${item.checked ? 'checked' : ''} class="w-5 h-5 text-green-600 border-gray-300 rounded focus:ring-green-500 mr-3">
-                <span class="text-lg flex-1 ${item.checked ? 'line-through text-gray-500' : 'text-gray-800'}">${item.item}</span>
-            </div>
-        `).join('');
-    }
-
-    function saveMemo() {
-        const memoText = document.getElementById('personal-memo').value;
-        saveLocalStorage(LS_KEY_MEMO, memoText);
-        alertMessage('備忘錄已儲存！', 'bg-green-100 text-green-700');
-        renderMemo();
-    }
-
-    function renderMemo() {
-        const memoContainer = document.getElementById('memo-content');
-        if (!memoContainer) return;
-        
-        const memoText = loadLocalStorage(LS_KEY_MEMO, "在此輸入您的個人筆記或重要網址。\n例如: 難波站置物櫃地點: http://example.com/locker");
-        
-        const html = memoText.split('\n').map(line => {
-            const urlRegex = /(https?:\/\/[^\s]+)/g;
-            if (line.match(urlRegex)) {
-                return line.replace(urlRegex, (url) => `
-                    <a href="${url}" target="_blank" class="mt-2 inline-flex items-center text-sm text-white bg-blue-600 hover:bg-blue-700 p-2 rounded-lg transition-colors shadow-md">
-                        <i class="fas fa-link mr-1"></i> ${url.length > 30 ? '重要連結' : url}
-                    </a>
-                `);
-            }
-            return `<p class="text-gray-700 my-1">${line}</p>`;
-        }).join('');
-        
-        memoContainer.innerHTML = html;
-        
-        // Populate the textarea for editing
-        document.getElementById('personal-memo-textarea').value = memoText;
-    }
-
-    function renderListsTab() {
-        const content = document.getElementById('content');
-        content.innerHTML = `
-            <h1 class="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b border-gray-200">✅ 清單與備忘錄 (LISTS)</h1>
-
-            <!-- Checklist -->
-            <div class="muji-card p-4 mb-6">
-                <h2 class="text-xl font-semibold text-gray-700 mb-3 border-b pb-2">行前準備 CheckList</h2>
-                <div id="checklist-container">
-                    <!-- Checklist items rendered by JS -->
-                </div>
-            </div>
-            
-            <!-- Personal Memo -->
-            <div class="muji-card p-4 mb-6">
-                <h2 class="text-xl font-semibold text-gray-700 mb-3 border-b pb-2">個人備忘錄 (可輸入網址)</h2>
-                <div id="memo-content" class="p-3 border border-gray-200 rounded-lg mb-3 bg-gray-50">
-                    <!-- Memo content rendered by JS -->
-                </div>
-                
-                <textarea id="personal-memo-textarea" rows="5" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-1 focus:ring-gray-400 mb-3"></textarea>
-                <button onclick="saveMemo()" class="w-full bg-gray-700 text-white p-3 rounded-lg hover:bg-gray-800 transition-colors shadow-md">
-                    <i class="fas fa-save mr-2"></i> 儲存備忘
-                </button>
-            </div>
-        `;
-        renderChecklist();
-        renderMemo();
-    }
-
-    // --- 8. RENDER INFO (資訊) ---
-
-    function renderInfoTab() {
-        const content = document.getElementById('content');
-        
-        let flightsHtml = APP_DATA.flights.map(f => `
-            <div class="flex justify-between p-2 border-b last:border-b-0">
-                <span class="font-medium text-gray-700">${f.type} (${f.id})</span>
-                <span class="text-gray-600">${f.route} / ${f.time}</span>
-            </div>
-        `).join('');
-
-        let accomHtml = APP_DATA.accommodations.map(a => `
-            <div class="p-2 border-b last:border-b-0">
-                <p class="font-medium text-gray-700">${a.date} 宿</p>
-                <p class="text-sm text-gray-600">${a.name}</p>
-                <a href="${a.map}" target="_blank" class="text-xs text-blue-500 hover:underline">導航</a>
-            </div>
-        `).join('');
-
-        let contactsHtml = APP_DATA.emergencyContacts.map(c => `
-            <div class="flex justify-between items-center p-2 border-b last:border-b-0">
-                <div>
-                    <p class="font-medium text-gray-700">${c.name} <span class="text-xs text-red-500 ml-1">${c.note}</span></p>
-                    <p class="text-lg font-mono text-gray-800">${c.number}</p>
-                </div>
-                <a href="tel:${c.number.replace(/\s/g, '')}" class="text-white bg-red-500 hover:bg-red-600 p-2 rounded-lg transition-colors shadow-md">
-                    <i class="fas fa-phone"></i>
-                </a>
-            </div>
-        `).join('');
-
-
-        content.innerHTML = `
-            <h1 class="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b border-gray-200">💡 重要資訊 (INFO)</h1>
-
-            <!-- 航班與住宿 -->
-            <div class="muji-card p-4 mb-6">
-                <h2 class="text-xl font-semibold text-gray-700 mb-3 border-b pb-2"><i class="fas fa-plane-departure mr-2"></i>航班資訊</h2>
-                ${flightsHtml}
-            </div>
-            
-            <div class="muji-card p-4 mb-6">
-                <h2 class="text-xl font-semibold text-gray-700 mb-3 border-b pb-2"><i class="fas fa-bed mr-2"></i>住宿清單</h2>
-                ${accomHtml}
-            </div>
-
-            <!-- 緊急聯絡 -->
-            <div class="muji-card p-4 mb-6">
-                <h2 class="text-xl font-semibold text-gray-700 mb-3 border-b pb-2"><i class="fas fa-bell mr-2"></i>緊急聯絡電話</h2>
-                ${contactsHtml}
-            </div>
-
-            <!-- 天氣與注意事項 -->
-            <div class="muji-card p-4 mb-6">
-                <h2 class="text-xl font-semibold text-gray-700 mb-3 border-b pb-2"><i class="fas fa-cloud-sun-rain mr-2"></i>旅遊注意事項</h2>
-                <p class="text-sm font-medium text-gray-600 mb-2">即時天氣預報 (關西/琵琶湖)：</p>
-                <a href="https://www.jma.go.jp/jma/index.html" target="_blank" class="inline-block text-sm text-white bg-blue-600 hover:bg-blue-700 p-2 rounded-lg transition-colors shadow-md mb-4">
-                    <i class="fas fa-temperature-three-quarters mr-1"></i> 日本氣象廳官網
-                </a>
-                
-                <h3 class="text-base font-semibold text-gray-700 border-t pt-3 mt-3">旅遊禁忌與提醒：</h3>
-                <ul class="list-disc pl-5 text-gray-600 text-sm mt-2 space-y-1">
-                    <li>**冬季自駕：** 1月山區（如琵琶湖山谷）可能結冰或積雪，請務必確認租車有雪胎。</li>
-                    <li>**溫泉禮儀：** 入浴前請徹底淋浴，長髮需盤起，身上有紋身者需詢問旅館是否允許入浴。</li>
-                    <li>**交通卡：** 建議準備好 ICOCA 或 Suica，方便搭乘大阪市區交通。</li>
-                </ul>
-            </div>
-        `;
-    }
-    
-    // --- 9. ALERT MESSAGE UTILITY ---
-    
-    function alertMessage(message, classes) {
-        let alert = document.getElementById('floating-alert');
-        if (!alert) {
-            alert = document.createElement('div');
-            alert.id = 'floating-alert';
-            alert.className = 'fixed top-2 right-2 z-[100] transition-opacity duration-300 opacity-0';
-            document.body.appendChild(alert);
-        }
-        
-        alert.innerHTML = `<div class="p-3 rounded-lg shadow-xl ${classes} text-sm">${message}</div>`;
-        alert.classList.add('opacity-100');
-        
-        setTimeout(() => {
-            alert.classList.remove('opacity-100');
-            setTimeout(() => alert.innerHTML = '', 300);
-        }, 3000);
-    }
-
-    // --- 10. INITIALIZATION ---
-
-    document.addEventListener('DOMContentLoaded', () => {
-        // Load stored data into APP_DATA for consistent access
-        APP_DATA.exchangeRate = loadLocalStorage(LS_KEY_RATE, APP_DATA.exchangeRate);
-        
-        // Show the initial tab
-        showTab(currentTab);
-        
-        // Setup calculator event listeners if the wallet tab is active
-        if (currentTab === 'wallet') {
-            document.getElementById('exchange-rate-input').value = APP_DATA.exchangeRate;
-        }
-    });
-
+renderDayTabs(); renderDay(); renderGuide(); renderHotels(); renderExpenses(); renderChecks();
 </script>
 </body>
 </html>
-
