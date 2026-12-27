@@ -4,6 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>關西琵琶湖極簡旅遊指南</title>
+    <meta name="description" content="大阪、琵琶湖與宇治旅行行程，包含景點、住宿、記帳與清單。">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="關西琵琶湖極簡旅遊指南">
+    <meta property="og:description" content="大阪、琵琶湖與宇治旅行行程，包含景點、住宿、記帳與清單。">
+    <meta property="og:url" content="https://jloveb.github.io/my-website/">
+    <meta property="og:image" content="https://jloveb.github.io/my-website/osaka-christmas.jpg">
+    <meta property="og:image:alt" content="肉圓帶你遊大阪聖誕節行程圖">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="關西琵琶湖極簡旅遊指南">
+    <meta name="twitter:description" content="大阪、琵琶湖與宇治旅行行程，包含景點、住宿、記帳與清單。">
+    <meta name="twitter:image" content="https://jloveb.github.io/my-website/osaka-christmas.jpg">
     <!-- Google Fonts for Muji style (Noto Sans TC) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,6 +98,11 @@
 </head>
 <body class="bg-gray-50 min-h-screen">
 
+<!-- Osaka Christmas Hero Image -->
+<header class="max-w-xl mx-auto px-4 pt-6">
+    <img src="osaka-christmas.jpg" alt="肉圓帶你遊大阪聖誕節行程圖" class="w-full h-auto rounded-3xl shadow-xl border-4 border-white">
+</header>
+
 <!-- Main Content Area -->
 <div id="content" class="p-4 pt-6 max-w-xl mx-auto">
     <!-- Content will be injected here -->
@@ -130,9 +146,9 @@
         ],
         accommodations: [
             { date: '1/21', name: '大阪關西機場奧德西斯套房酒店', check: 'Check-in: 19:00', map: 'https://maps.app.goo.gl/LRoLkMxvc22mqLc98?g_st=ac' },
-            { date: '1/22-23', name: '大阪難波日和酒店 (Hiyori Hotel Osaka Namba)', check: 'Check-in: 16:30', map: 'https://maps.app.goo.gl/9Qv9uP7xH4MvJjD46' },
-            { date: '1/24-25', name: '大津王子飯店', check: 'Check-in: 16:30', map: 'https://maps.app.goo.gl/8e5L2Q6f9vXgGjD6' },
-            { date: '1/26', name: '雄琴湯元館', check: 'Check-in: 15:30', map: 'https://maps.app.goo.gl/vK8nN2bX4e5QJjD3' },
+            { date: '1/22-23', name: '大阪難波日和酒店 (Hiyori Hotel Osaka Namba)', check: 'Check-in: 16:30', map: 'https://www.google.com/maps/search/?api=1&query=Hiyori+Hotel+Osaka+Namba' },
+            { date: '1/24-25', name: '大津王子飯店', check: 'Check-in: 16:30', map: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%B4%A5%E7%8E%8B%E5%AD%90%E9%A3%AF%E5%BA%97' },
+            { date: '1/26', name: '雄琴湯元館', check: 'Check-in: 15:30', map: 'https://www.google.com/maps/search/?api=1&query=%E9%9B%84%E7%90%B4%E6%B9%AF%E5%85%83%E9%A4%A8' },
         ],
         emergencyContacts: [
             { name: '駐大阪辦事處', number: '+81-6-6440-3600', note: '備用' },
@@ -150,48 +166,48 @@
             ]},
             { date: '1/22 (四)', items: [
                 { time: '09:30', activity: '退房，前往臨空城', type: 'transport', highlight: true },
-                { time: '09:45', activity: '景點：**Rinku Premium Outlets** (臨空城)', type: 'activity', map: 'https://maps.app.goo.gl/g1F7h7Xw2QJjD3', timeRange: '10:00-20:00', duration: '約 5小時' },
+                { time: '09:45', activity: '景點：**Rinku Premium Outlets** (臨空城)', type: 'activity', map: 'https://www.google.com/maps/search/?api=1&query=Rinku+Premium+Outlets', timeRange: '10:00-20:00', duration: '約 5小時' },
                 { time: '15:00', activity: '交通：搭乘**南海電鐵**前往難波', type: 'transport', highlight: true },
                 { time: '16:00', activity: '入住：大阪難波日和酒店', type: 'sleep' },
-                { time: '17:00', activity: '景點：**電電街 (日本橋)** - 動漫宅首選', type: 'activity', map: 'https://maps.app.goo.gl/9P8E3R6F7H5K4L3M', timeRange: '約 11:00-20:00', duration: '3小時', tags: [{ type: 'must-buy', text: 'Mandarake、二手公仔' }] },
+                { time: '17:00', activity: '景點：**電電街 (日本橋)** - 動漫宅首選', type: 'activity', map: 'https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%AC%E6%A9%8B%E9%9B%BB%E9%9B%BB%E8%A1%97+%E5%A4%A7%E9%98%AA', timeRange: '約 11:00-20:00', duration: '3小時', tags: [{ type: 'must-buy', text: 'Mandarake、二手公仔' }] },
                 { time: '20:30', activity: '晚餐：難波週邊**裏難波居酒屋** (避開道頓堀主街)', type: 'food', tags: [{ type: 'must-eat', text: '肉吸い (牛肉湯拉麵)' }] }
             ]},
             { date: '1/23 (五)', items: [
                 { time: '08:00', activity: '飯店出發', type: 'transport', highlight: true },
-                { time: '08:15', activity: '美食：**木津市場** (Kizu Market)', type: 'food', map: 'https://maps.app.goo.gl/N3P5G4K6H7J8L9M1', timeRange: '早市 (至約12:00)', tags: [{ type: 'must-eat', text: '海鮮丼、まぐろ食堂' }] },
-                { time: '10:00', activity: '景點：**天神橋筋商店街** (日本最長商店街)', type: 'activity', map: 'https://maps.app.goo.gl/8E7D6C5B4A3Z2Y1X', duration: '約 2小時' },
+                { time: '08:15', activity: '美食：**木津市場** (Kizu Market)', type: 'food', map: 'https://www.google.com/maps/search/?api=1&query=%E6%9C%A8%E6%B4%A5%E5%B8%82%E5%A0%B4+%E5%A4%A7%E9%98%AA', timeRange: '早市 (至約12:00)', tags: [{ type: 'must-eat', text: '海鮮丼、まぐろ食堂' }] },
+                { time: '10:00', activity: '景點：**天神橋筋商店街** (日本最長商店街)', type: 'activity', map: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E7%A5%9E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97+%E5%A4%A7%E9%98%AA', duration: '約 2小時' },
                 { time: '12:30', activity: '午餐：天神橋筋商店街內隨選', type: 'food' },
-                { time: '14:00', activity: '景點：**梅田 - 動漫/百貨購物**', type: 'activity', map: 'https://maps.app.goo.gl/P8F7D6G5H4J3K2L1', duration: '約 4小時', tags: [{ type: 'must-buy', text: 'Animate梅田店' }, { type: 'must-buy', text: 'Mandarake梅田店' }] },
+                { time: '14:00', activity: '景點：**梅田 - 動漫/百貨購物**', type: 'activity', map: 'https://www.google.com/maps/search/?api=1&query=%E6%A2%85%E7%94%B0+%E5%A4%A7%E9%98%AA', duration: '約 4小時', tags: [{ type: 'must-buy', text: 'Animate梅田店' }, { type: 'must-buy', text: 'Mandarake梅田店' }] },
                 { time: '18:00', activity: '晚餐：梅田或返回難波用餐', type: 'food' },
                 { time: '20:00', activity: '返回難波日和酒店', type: 'sleep' }
             ]},
             { date: '1/24 (六)', items: [
                 { time: '09:00', activity: '飯店出發前往租車公司', type: 'transport', highlight: true },
-                { time: '09:30', activity: '租車：**Nissan Rent a car Namba OCAT**', type: 'transport', map: 'https://maps.app.goo.gl/J9S7R6Q5P4O3N2M1', tags: [{ type: 'important', text: '確認預約代號/加滿油' }] },
+                { time: '09:30', activity: '租車：**Nissan Rent a car Namba OCAT**', type: 'transport', map: 'https://www.google.com/maps/search/?api=1&query=Nissan+Rent+a+Car+Namba+OCAT', tags: [{ type: 'important', text: '確認預約代號/加滿油' }] },
                 { time: '10:30', activity: '自駕啟程 → **好市多** (中途停留)', type: 'transport' },
-                { time: '11:30', activity: '景點：**好市多** (中途補給)', type: 'activity', map: 'https://maps.app.goo.gl/9J8H7G6F5E4D3C2B', duration: '約 1小時' },
-                { time: '13:00', activity: '景點：**彥根城** (日本國寶級城堡)', type: 'activity', map: 'https://maps.app.goo.gl/M5N4L3K2J1H9G8F7', duration: '約 2小時', tags: [{ type: 'must-see', text: '彥根喵出現時間' }] },
+                { time: '11:30', activity: '景點：**好市多** (中途補給)', type: 'activity', map: 'https://www.google.com/maps/search/?api=1&query=Costco+%E5%A5%BD%E5%B8%82%E5%A4%9A', duration: '約 1小時' },
+                { time: '13:00', activity: '景點：**彥根城** (日本國寶級城堡)', type: 'activity', map: 'https://www.google.com/maps/search/?api=1&query=%E5%BD%A5%E6%A0%B9%E5%9F%8E', duration: '約 2小時', tags: [{ type: 'must-see', text: '彥根喵出現時間' }] },
                 { time: '15:30', activity: '自駕前往：大津王子飯店', type: 'transport' },
                 { time: '16:30', activity: '入住：大津王子飯店', type: 'sleep' }
             ]},
             { date: '1/25 (日)', items: [
                 { time: '09:00', activity: '飯店出發', type: 'transport', highlight: true },
-                { time: '10:00', activity: '景點：**黑壁廣場** (玻璃工藝與傳統建築)', type: 'activity', map: 'https://maps.app.goo.gl/N2M1L3K4J5H6G7F8', duration: '約 2小時', tags: [{ type: 'must-buy', text: '玻璃工藝品' }] },
+                { time: '10:00', activity: '景點：**黑壁廣場** (玻璃工藝與傳統建築)', type: 'activity', map: 'https://www.google.com/maps/search/?api=1&query=%E9%BB%91%E5%A3%81%E5%BB%A3%E5%A0%B4+%E9%95%B7%E6%BF%B1', duration: '約 2小時', tags: [{ type: 'must-buy', text: '玻璃工藝品' }] },
                 { time: '12:00', activity: '午餐：黑壁廣場週邊', type: 'food' },
-                { time: '14:00', activity: '景點：**近江八幡** (水鄉與八幡堀)', type: 'activity', map: 'https://maps.app.goo.gl/P9O8I7H6G5F4E3D2', duration: '約 3小時' },
+                { time: '14:00', activity: '景點：**近江八幡** (水鄉與八幡堀)', type: 'activity', map: 'https://www.google.com/maps/search/?api=1&query=%E8%BF%91%E6%B1%9F%E5%85%AB%E5%B9%A1+%E5%85%AB%E5%B9%A1%E5%A0%80', duration: '約 3小時' },
                 { time: '17:30', activity: '自駕返回：大津王子飯店', type: 'transport' },
                 { time: '19:00', activity: '晚餐：大津王子飯店或週邊', type: 'food' }
             ]},
             { date: '1/26 (一)', items: [
                 { time: '09:00', activity: '飯店出發', type: 'transport', highlight: true },
-                { time: '10:00', activity: '景點：**琵琶湖山谷** (Biwako Valley)', type: 'activity', map: 'https://maps.app.goo.gl/R5Q4P3O2N1M9L8K7', timeRange: '纜車營運時間需確認', duration: '約 5小時', tags: [{ type: 'important', text: '確認纜車開放狀況' }, { type: 'must-see', text: '雪景與琵琶湖平台' }] },
+                { time: '10:00', activity: '景點：**琵琶湖山谷** (Biwako Valley)', type: 'activity', map: 'https://www.google.com/maps/search/?api=1&query=%E7%90%B5%E7%90%B6%E6%B9%96%E5%B1%B1%E8%B0%B7', timeRange: '纜車營運時間需確認', duration: '約 5小時', tags: [{ type: 'important', text: '確認纜車開放狀況' }, { type: 'must-see', text: '雪景與琵琶湖平台' }] },
                 { time: '12:30', activity: '午餐：山頂景觀餐廳', type: 'food' },
                 { time: '15:30', activity: '入住：**雄琴湯元館** (享受溫泉)', type: 'sleep' },
                 { time: '18:30', activity: '晚餐：旅館內**會席料理**', type: 'food', highlight: true }
             ]},
             { date: '1/27 (二)', items: [
                 { time: '09:30', activity: '溫泉旅館退房，前往宇治', type: 'transport', highlight: true },
-                { time: '10:30', activity: '景點：**宇治** (Uji)', type: 'activity', map: 'https://maps.app.goo.gl/8S7R6Q5P4O3N2M1K', duration: '約 3小時', tags: [{ type: 'must-eat', text: '宇治抹茶聖代 (中村藤吉)' }, { type: 'must-see', text: '平等院' }] },
+                { time: '10:30', activity: '景點：**宇治** (Uji)', type: 'activity', map: 'https://www.google.com/maps/search/?api=1&query=%E5%B9%B3%E7%AD%89%E9%99%A2+%E5%AE%87%E6%B2%BB', duration: '約 3小時', tags: [{ type: 'must-eat', text: '宇治抹茶聖代 (中村藤吉)' }, { type: 'must-see', text: '平等院' }] },
                 { time: '13:30', activity: '午餐：宇治簡餐', type: 'food' },
                 { time: '14:00', activity: '交通：自駕回程至難波 OCAT', type: 'transport', highlight: true },
                 { time: '16:00', activity: '還車：**Nissan Rent a car Namba OCAT**', type: 'transport', highlight: true, tags: [{ type: 'important', text: '還車前請加滿油' }] },
